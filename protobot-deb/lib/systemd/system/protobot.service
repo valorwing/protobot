@@ -1,0 +1,15 @@
+[Unit]
+Description=Protobot Service
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/protobot -config /etc/protobot/config.yaml
+WorkingDirectory=/var/lib/protobot
+User=protobot-user
+Group=protobot-user
+Restart=always
+RestartSec=5
+Environment=CONFIG_PATH=/etc/protobot/config.yaml
+
+[Install]
+WantedBy=multi-user.target

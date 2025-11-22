@@ -1,0 +1,8 @@
+Package: protobot
+Version: 2.1
+Section: misc
+Priority: optional
+Architecture: amd64
+Maintainer: valorwing a.valorwing@gmail.com
+Description: Protobot Service Gen 2
+ This package installs the Protobot Service Gen 2 and its configuration files.

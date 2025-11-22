@@ -1,0 +1,8 @@
+super_user_id: 11
+bot_token: "tg_bot_token"
+olx_ticker_pause_seconds: 120
+instance_file_location: "/var/lib/protobot/instance.json"
+users_allowed_ids:
+  - 11
+  - 22
+  - 33

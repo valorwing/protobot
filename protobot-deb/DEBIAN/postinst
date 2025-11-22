@@ -1,0 +1,30 @@
+#!/bin/bash
+set -e
+
+# Создаём группу, если не существует
+if ! getent group protobot-user >/dev/null; then
+    groupadd -r protobot-user
+fi
+
+# Создаём пользователя, если не существует
+if ! id -u protobot-user >/dev/null 2>&1; then
+    useradd -r -s /bin/false -d /var/lib/protobot -g protobot-user protobot-user
+fi
+
+# Создание рабочих директорий с нужными правами
+mkdir -p /var/lib/protobot/
+chown -R protobot-user:protobot-user /var/lib/protobot
+chown protobot-user:protobot-user /etc/protobot/config.yaml
+
+if [ ! -f /var/lib/protobot/instance.json ]; then
+  touch /var/lib/protobot/instance.json
+  echo "{}" >  /var/lib/protobot/instance.json
+  chown protobot-user:protobot-user /var/lib/protobot/instance.json
+fi
+
+# Перезагрузка systemd, если unit-файл существует
+if [ -f /etc/systemd/system/protobot.service ]; then
+    systemctl daemon-reload
+    systemctl enable protobot
+    systemctl restart protobot
+fi
